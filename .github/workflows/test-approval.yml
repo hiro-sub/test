@@ -1,0 +1,24 @@
+name: Test Approval Feature
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_message:
+        description: 'テストメッセージ'
+        required: true
+        type: string
+        default: 'Hello, Approval Test!'
+
+jobs:
+  test-approval:
+    runs-on: ubuntu-24.04
+    environment: test-approval-env
+    steps:
+      - name: Display test message
+        run: |
+          echo "🎉 承認されました！"
+          echo "テストメッセージ: ${{ github.event.inputs.test_message }}"
+          echo "実行者: ${{ github.actor }}"
+          echo "実行時刻: $(date '+%Y-%m-%d %H:%M:%S UTC')"
+          echo ""
+          echo "✅ このメッセージが表示されたら、承認機能が正常に動作しています"
